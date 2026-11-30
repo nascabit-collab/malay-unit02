@@ -218,8 +218,61 @@ u2StudySeconds++;
 }
 
 // 5. บันทึกเวลาเรียนเมื่อถึงหน้าที่ 20 และปลดล็อก Post-test + Practice
+
 function u2FinishSelfStudy(sid, fullName, lessonTitle, scriptUrl) {
+
 clearInterval(u2StudyTimer);
+
 var p = u2GetProgress(sid);
+
 p.studyDone = true;
-p.studySec = u2StudySe
+
+p.studySec = u2StudySeconds;
+
+u2SaveProgress(sid, fullName, p);
+
+
+
+var dev = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop";
+
+var payload = {
+
+studentId: sid,
+
+fullName: fullName,
+
+lesson: lessonTitle,
+
+testType: "Self-study",
+
+score: 20,
+
+total: 20,
+
+timeSpentSec: u2StudySeconds > 0 ? u2StudySeconds : 1,
+
+attempt: 1,
+
+wrongItems: "Completed 20/20 pages",
+
+device: dev
+
+};
+
+
+
+fetch(scriptUrl, {
+
+method: "POST",
+
+mode: "no-cors",
+
+headers: { "Content-Type": "application/json" },
+
+body: JSON.stringify(payload)
+
+});
+
+}
+
+/*]]>*/
